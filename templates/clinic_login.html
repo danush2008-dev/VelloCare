@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Clinic Admin Login | VelloCare{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Clinic Admin Login</h1>
+    <p class="subtitle">For authorized clinic staff in Vellore.</p>
+    <form method="post" class="form-grid">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="admin.cmc@vellocare.local" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+        <button type="submit" class="btn primary">Login to Clinic Dashboard</button>
+    </form>
+    <p class="subtitle" style="margin-top:10px;">Default demo password: <strong>clinic123</strong></p>
+</section>
+{% endblock %}

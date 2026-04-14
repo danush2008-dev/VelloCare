@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Super Admin Login | VelloCare{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Super Admin Login</h1>
+    <p class="subtitle">Manage clinic admin accounts from one central panel.</p>
+    <form method="post" class="form-grid">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="superadmin@vellocare.local" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+        <button type="submit" class="btn primary">Login to Super Admin</button>
+    </form>
+    <p class="subtitle" style="margin-top:10px;">Default demo password: <strong>super123</strong></p>
+</section>
+{% endblock %}

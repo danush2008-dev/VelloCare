@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Nickname | VelloCare{% endblock %}
+{% block content %}
+<section class="card auth-card">
+    <h1>Choose your nickname</h1>
+    <p class="subtitle">We'll use this in all chatbot messages.</p>
+    <form method="post" class="form-grid">
+        <label>Nickname</label>
+        <input type="text" name="nickname" maxlength="30" required>
+        <button type="submit" class="btn primary">Save Nickname</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Clinic Dashboard | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>{{ clinic_name }} - Admin Panel</h1>
+    <p class="subtitle">Welcome {{ admin_name }}. Review patient appointment requests below.</p>
+</section>
+
+<section class="card">
+    <h2>Pending Requests</h2>
+    {% if pending_requests %}
+    <div class="clinic-grid">
+        {% for req in pending_requests %}
+        <div class="tool">
+            <p><strong>Patient:</strong> {{ req.full_name }} ({{ req.email }})</p>
+            <p><strong>Requested Name:</strong> {{ req.patient_name }}</p>
+            <p><strong>Problem:</strong> {{ req.problem }}</p>
+            <p><strong>Preferred Time:</strong> {{ req.preferred_time }}</p>
+            <p><strong>Requested On:</strong> {{ req.created_at.strftime("%d %b %Y %I:%M %p") if req.created_at else "-" }}</p>
+
+            <form method="post" action="{{ url_for('clinic_decision', appointment_id=req.id) }}" class="form-grid">
+                <label>Reason / Note</label>
+                <textarea name="reason" placeholder="Add approval note or rejection reason"></textarea>
+                <div class="action-row">
+                    <button class="btn primary" type="submit" name="decision" value="APPROVED">Approve</button>
+                    <button class="btn secondary" type="submit" name="decision" value="REJECTED">Reject</button>
+                </div>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No pending requests at the moment.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Reviewed Requests</h2>
+    {% if reviewed_requests %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Problem</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                    <th>Reviewed At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in reviewed_requests %}
+                <tr>
+                    <td>{{ req.full_name }}</td>
+                    <td>{{ req.problem }}</td>
+                    <td>
+                        {% if req.status|upper == "APPROVED" %}
+                        <span class="status-chip good">APPROVED</span>
+                        {% else %}
+                        <span class="status-chip risk">{{ req.status|upper }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ req.reviewed_reason or "-" }}</td>
+                    <td>{{ req.reviewed_at.strftime("%d %b %Y %I:%M %p") if req.reviewed_at else "-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No reviewed requests yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

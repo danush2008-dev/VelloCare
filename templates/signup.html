@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Signup | VelloCare{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <aside class="auth-hero">
+        <p class="auth-kicker">Start In Minutes</p>
+        <h1>Create your VelloCare account.</h1>
+        <p>Set up your profile once and unlock guided health tracking, emotion-aware support, and progress history.</p>
+        <div class="badge-row">
+            <span class="mini-badge">Secure login</span>
+            <span class="mini-badge">Personal nickname flow</span>
+            <span class="mini-badge">PDF health reports</span>
+        </div>
+        <div class="auth-points">
+            <p>Simple onboarding designed for daily use</p>
+            <p>Friendly AI conversation tailored to your mood</p>
+            <p>Quick access to Vellore care suggestions</p>
+        </div>
+    </aside>
+
+    <section class="card auth-card auth-panel">
+        <h2>Create Account</h2>
+        <p class="subtitle">Set up your VelloCare profile in under a minute.</p>
+        <form method="post" class="form-grid">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Password</label>
+            <input type="password" name="password" required minlength="6">
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" required minlength="6">
+            <button type="submit" class="btn primary">Sign Up</button>
+            <a href="{{ url_for('login') }}" class="btn secondary">Back to Login</a>
+        </form>
+    </section>
+</section>
+{% endblock %}

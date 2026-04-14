@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Appointments | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>My Appointments</h1>
+    <p class="subtitle">{{ full_name }}, here are your clinic bookings.</p>
+</section>
+
+<section class="card">
+    <h2>Approved Appointments</h2>
+    {% if approved_appointments %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Clinic</th>
+                    <th>Preferred Time</th>
+                    <th>Approved At</th>
+                    <th>Admin Note</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in approved_appointments %}
+                <tr>
+                    <td>{{ row.clinic_name }}</td>
+                    <td>{{ row.preferred_time }}</td>
+                    <td>{{ row.approved_at.strftime("%d %b %Y %I:%M %p") if row.approved_at else "-" }}</td>
+                    <td>{{ row.reviewed_reason or "-" }}</td>
+                    <td><span class="status-chip good">APPROVED</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No approved appointments yet. Your requests will appear here once approved.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>All Appointment Requests</h2>
+    {% if appointments %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Clinic</th>
+                    <th>Problem</th>
+                    <th>Preferred Time</th>
+                    <th>Requested On</th>
+                    <th>Reviewed On</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in appointments %}
+                <tr>
+                    <td>{{ row.clinic_name }}</td>
+                    <td>{{ row.problem }}</td>
+                    <td>{{ row.preferred_time }}</td>
+                    <td>{{ row.created_at.strftime("%d %b %Y %I:%M %p") if row.created_at else "-" }}</td>
+                    <td>{{ row.reviewed_at.strftime("%d %b %Y %I:%M %p") if row.reviewed_at else "-" }}</td>
+                    <td>{{ row.reviewed_reason or "-" }}</td>
+                    <td>
+                        {% if row.status|upper == "APPROVED" %}
+                        <span class="status-chip good">APPROVED</span>
+                        {% elif row.status|upper == "REJECTED" %}
+                        <span class="status-chip risk">REJECTED</span>
+                        {% else %}
+                        <span class="status-chip warn">{{ row.status|upper if row.status else "PENDING" }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>You have no appointment requests yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

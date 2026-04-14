@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8cc7ff"/>
+      <stop offset="70%" stop-color="#d6ecff"/>
+      <stop offset="100%" stop-color="#f4fbff"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76b46f"/>
+      <stop offset="100%" stop-color="#4c8f57"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect y="690" width="1600" height="310" fill="url(#land)"/>
+  <rect y="620" width="1600" height="95" fill="#6aa0c5" opacity="0.6"/>
+  <g fill="#c5a27e">
+    <rect x="170" y="410" width="190" height="220"/>
+    <rect x="370" y="380" width="230" height="250"/>
+    <rect x="620" y="395" width="300" height="235"/>
+    <rect x="940" y="385" width="220" height="245"/>
+    <rect x="1180" y="410" width="220" height="220"/>
+  </g>
+  <g fill="#a27e5a">
+    <rect x="170" y="390" width="190" height="28"/>
+    <rect x="370" y="360" width="230" height="28"/>
+    <rect x="620" y="375" width="300" height="28"/>
+    <rect x="940" y="365" width="220" height="28"/>
+    <rect x="1180" y="390" width="220" height="28"/>
+  </g>
+  <g fill="#8b6849">
+    <rect x="430" y="470" width="68" height="160"/>
+    <rect x="730" y="470" width="84" height="160"/>
+    <rect x="1020" y="470" width="68" height="160"/>
+  </g>
+  <text x="800" y="120" text-anchor="middle" font-family="Nunito, sans-serif" font-size="58" fill="#2f5b76" opacity="0.5">Vellore Fort Inspired Background</text>
+</svg>

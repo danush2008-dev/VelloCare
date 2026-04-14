@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Chatbot | VelloCare{% endblock %}
+{% block content %}
+<section class="card chat-card">
+    <h1>Care Chat</h1>
+    <p class="subtitle">{{ greeting }}</p>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form">
+        <input type="text" id="chatInput" placeholder="Type your message..." required>
+        <button type="submit" class="btn primary">Send</button>
+    </form>
+    <a class="btn secondary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.VELLOCARE_NICKNAME = "{{ nickname }}";
+    window.VELLOCARE_EMOTION = "{{ emotion }}";
+</script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

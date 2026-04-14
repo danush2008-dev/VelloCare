@@ -1,0 +1,7 @@
+Flask==3.0.3
+mysql-connector-python==9.0.0
+opencv-python==4.10.0.84
+numpy==2.1.1
+fpdf2==2.7.9
+python-dotenv==1.0.1
+deepface==0.0.93

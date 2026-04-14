@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Emotion Detection | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Emotion Detection</h1>
+    <p class="subtitle">Hello {{ nickname }}, let's detect your mood using webcam.</p>
+
+    <div class="emotion-layout">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" width="320" height="240" class="hidden"></canvas>
+        <div class="emotion-actions">
+            <button id="startCameraBtn" class="btn secondary" type="button">Start Camera</button>
+            <button id="detectBtn" class="btn primary" type="button">Detect Emotion</button>
+        </div>
+        <p id="modelStatus" class="subtitle">Advanced model: loading...</p>
+        <p id="emotionResult" class="result-chip">Emotion: Not detected yet</p>
+        <div class="emotion-manual">
+            <p>If detection looks wrong, choose your mood:</p>
+            <div class="emotion-buttons">
+                <button type="button" class="btn secondary mood-btn" data-mood="Happy">Happy</button>
+                <button type="button" class="btn secondary mood-btn" data-mood="Sad">Sad</button>
+                <button type="button" class="btn secondary mood-btn" data-mood="Angry">Angry</button>
+                <button type="button" class="btn secondary mood-btn" data-mood="Neutral">Neutral</button>
+            </div>
+        </div>
+
+        <form method="post" id="emotionForm">
+            <input type="hidden" name="emotion" id="emotionInput" value="Neutral">
+            <button type="submit" class="btn primary">Continue to Chatbot</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script src="{{ url_for('static', filename='js/emotion.js') }}"></script>
+{% endblock %}

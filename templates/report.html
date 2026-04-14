@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Report | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Health Report</h1>
+    <p class="subtitle">Latest summary for {{ nickname }}</p>
+    <div class="metric-grid">
+        <article class="metric-card" data-kind="bmi" data-value="{{ metrics.bmi }}" data-state="{% if metrics.bmi < 18.5 %}warn{% elif metrics.bmi < 25 %}good{% elif metrics.bmi < 30 %}warn{% else %}risk{% endif %}">
+            <div class="metric-top">
+                <h3>BMI</h3>
+                <span class="status-chip {% if metrics.bmi < 18.5 %}warn{% elif metrics.bmi < 25 %}good{% elif metrics.bmi < 30 %}warn{% else %}risk{% endif %}">
+                    {% if metrics.bmi < 18.5 %}Low{% elif metrics.bmi < 25 %}Healthy{% elif metrics.bmi < 30 %}Elevated{% else %}High{% endif %}
+                </span>
+            </div>
+            <p class="metric-value"><span data-counter="{{ metrics.bmi }}" data-decimals="2">0.00</span></p>
+            <div class="metric-track"><span class="metric-fill"></span></div>
+        </article>
+        <article class="metric-card" data-kind="pulse" data-value="{{ metrics.pulse }}" data-state="{% if metrics.pulse < 60 %}warn{% elif metrics.pulse <= 100 %}good{% else %}risk{% endif %}">
+            <div class="metric-top">
+                <h3>Pulse</h3>
+                <span class="status-chip {% if metrics.pulse < 60 %}warn{% elif metrics.pulse <= 100 %}good{% else %}risk{% endif %}">
+                    {% if metrics.pulse < 60 %}Low{% elif metrics.pulse <= 100 %}Normal{% else %}High{% endif %}
+                </span>
+            </div>
+            <p class="metric-value"><span data-counter="{{ metrics.pulse }}">0</span> <small>bpm</small></p>
+            <div class="metric-track"><span class="metric-fill"></span></div>
+        </article>
+        <article class="metric-card" data-kind="bp" data-value="{{ metrics.systolic }}" data-state="{% if metrics.systolic >= 140 or metrics.diastolic >= 90 %}risk{% elif metrics.systolic < 90 or metrics.diastolic < 60 %}warn{% else %}good{% endif %}">
+            <div class="metric-top">
+                <h3>Blood Pressure</h3>
+                <span class="status-chip {% if metrics.systolic >= 140 or metrics.diastolic >= 90 %}risk{% elif metrics.systolic < 90 or metrics.diastolic < 60 %}warn{% else %}good{% endif %}">
+                    {% if metrics.systolic >= 140 or metrics.diastolic >= 90 %}High{% elif metrics.systolic < 90 or metrics.diastolic < 60 %}Low{% else %}Normal{% endif %}
+                </span>
+            </div>
+            <p class="metric-value">
+                <span data-counter="{{ metrics.systolic }}">0</span>/<span data-counter="{{ metrics.diastolic }}">0</span> <small>mmHg</small>
+            </p>
+            <div class="metric-track"><span class="metric-fill"></span></div>
+        </article>
+        <article class="metric-card" data-kind="stress" data-value="{{ metrics.stress_level }}" data-state="{% if metrics.stress_level <= 3 %}good{% elif metrics.stress_level <= 6 %}warn{% else %}risk{% endif %}">
+            <div class="metric-top">
+                <h3>Stress</h3>
+                <span class="status-chip {% if metrics.stress_level <= 3 %}good{% elif metrics.stress_level <= 6 %}warn{% else %}risk{% endif %}">
+                    {% if metrics.stress_level <= 3 %}Calm{% elif metrics.stress_level <= 6 %}Moderate{% else %}High{% endif %}
+                </span>
+            </div>
+            <p class="metric-value"><span data-counter="{{ metrics.stress_level }}">0</span><small>/10</small></p>
+            <div class="metric-track"><span class="metric-fill"></span></div>
+        </article>
+    </div>
+    <div class="result-list">
+        <p><strong>Emotion:</strong> {{ metrics.emotion }}</p>
+    </div>
+    <h3>Suggestions</h3>
+    <ul class="suggestions">
+        {% for tip in metrics.suggestions %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+    <button id="downloadAndNextBtn" class="btn primary" type="button">Download Report as PDF</button>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const downloadBtn = document.getElementById("downloadAndNextBtn");
+    if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+            const iframe = document.createElement("iframe");
+            iframe.style.display = "none";
+            iframe.src = "{{ url_for('download_report') }}";
+            document.body.appendChild(iframe);
+            setTimeout(() => {
+                window.location.href = "{{ url_for('clinics_recommendation') }}";
+            }, 1400);
+        });
+    }
+</script>
+{% endblock %}

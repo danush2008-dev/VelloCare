@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Recommended Clinics | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Recommended Clinics in Vellore</h1>
+    <p class="subtitle">{{ full_name }}, based on your latest report, these clinics may be suitable for you.</p>
+    <div class="badge-row">
+        {% for tag in tags %}
+        <span class="mini-badge">{{ tag|capitalize }}</span>
+        {% endfor %}
+    </div>
+    <p><strong>Latest Snapshot:</strong> Emotion {{ metrics.emotion }}, BMI {{ metrics.bmi }}, BP {{ metrics.systolic }}/{{ metrics.diastolic }}, Stress {{ metrics.stress_level }}/10</p>
+</section>
+
+<section class="card">
+    <div class="clinic-grid">
+        {% for clinic in clinics %}
+        <div class="tool">
+            <h3>{{ clinic.name }}</h3>
+            <p><strong>Address:</strong> {{ clinic.address }}</p>
+            <p><strong>Timings:</strong> {{ clinic.timings }}</p>
+            <p><strong>Why suggested:</strong> {{ clinic.why }}</p>
+            <form method="post" action="{{ url_for('appointment') }}" class="form-grid">
+                <input type="hidden" name="clinic_name" value="{{ clinic.name }}">
+                <label>Name</label>
+                <input type="text" name="patient_name" value="{{ full_name }}" required>
+                <label>Problem</label>
+                <textarea name="problem" required>Need consultation based on VelloCare health report.</textarea>
+                <label>Preferred Time</label>
+                <input type="text" name="preferred_time" placeholder="Tomorrow 10 AM" required>
+                <button type="submit" class="btn primary">Book Appointment</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Login | VelloCare{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <aside class="auth-hero">
+        <p class="auth-kicker">Vellore Smart Care</p>
+        <h1>Your health assistant, always by your side.</h1>
+        <p>Track mood, monitor core health metrics, and receive practical guidance in one simple flow.</p>
+        <div class="badge-row">
+            <span class="mini-badge">Emotion-aware support</span>
+            <span class="mini-badge">Instant health insights</span>
+            <span class="mini-badge">Progress tracking</span>
+        </div>
+        <div class="auth-points">
+            <p>Personalized chatbot with nickname-based guidance</p>
+            <p>Daily dashboard + downloadable health report</p>
+            <p>Vellore clinic suggestions when risk is high</p>
+        </div>
+    </aside>
+
+    <section class="card auth-card auth-panel">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to continue your VelloCare journey.</p>
+        <form method="post" class="form-grid">
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <button type="submit" class="btn primary">Login</button>
+            <a href="{{ url_for('signup') }}" class="btn secondary">Create Account</a>
+        </form>
+    </section>
+</section>
+{% endblock %}

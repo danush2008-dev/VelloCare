@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Super Admin Dashboard | VelloCare{% endblock %}
+{% block content %}
+<section class="card">
+    <h1>Super Admin Dashboard</h1>
+    <p class="subtitle">Welcome {{ super_admin_name }}. Manage all clinic admin accounts here.</p>
+</section>
+
+<section class="card">
+    <h2>Create Clinic Admin</h2>
+    <form method="post" action="{{ url_for('super_admin_create_clinic_admin') }}" class="form-grid">
+        <label>Clinic Name</label>
+        <select name="clinic_name" required>
+            {% for clinic_name in clinic_names %}
+            <option value="{{ clinic_name }}">{{ clinic_name }}</option>
+            {% endfor %}
+        </select>
+        <label>Admin Name</label>
+        <input type="text" name="admin_name" required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Password</label>
+        <input type="password" name="password" required minlength="6">
+        <button type="submit" class="btn primary">Create Admin</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Existing Clinic Admins</h2>
+    {% if clinic_admins %}
+    <div class="clinic-grid">
+        {% for admin in clinic_admins %}
+        <div class="tool">
+            <form method="post" action="{{ url_for('super_admin_update_clinic_admin', admin_id=admin.id) }}" class="form-grid">
+                <label>Clinic Name</label>
+                <select name="clinic_name" required>
+                    {% for clinic_name in clinic_names %}
+                    <option value="{{ clinic_name }}" {% if clinic_name == admin.clinic_name %}selected{% endif %}>{{ clinic_name }}</option>
+                    {% endfor %}
+                </select>
+                <label>Admin Name</label>
+                <input type="text" name="admin_name" value="{{ admin.admin_name }}" required>
+                <label>Email</label>
+                <input type="email" name="email" value="{{ admin.email }}" required>
+                <label>Account Status</label>
+                <select name="is_active">
+                    <option value="true" {% if admin.is_active %}selected{% endif %}>Active</option>
+                    <option value="false" {% if not admin.is_active %}selected{% endif %}>Inactive</option>
+                </select>
+                <label>Reset Password (optional)</label>
+                <input type="password" name="new_password" placeholder="Leave blank to keep current password">
+                <button type="submit" class="btn primary">Update Admin</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No clinic admins available yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

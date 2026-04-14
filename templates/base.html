@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VelloCare{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-overlay" id="bgOverlay"></div>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <header class="topbar">
+        <div class="brand">VelloCare</div>
+        <nav class="topnav">
+            {% if session.get('super_admin_id') %}
+            <a class="{{ 'active' if request.endpoint == 'super_admin_dashboard' else '' }}" href="{{ url_for('super_admin_dashboard') }}">Super Admin</a>
+            <a href="{{ url_for('super_admin_logout') }}">Super Logout</a>
+            {% elif session.get('clinic_admin_id') %}
+            <a class="{{ 'active' if request.endpoint == 'clinic_dashboard' else '' }}" href="{{ url_for('clinic_dashboard') }}">Clinic Dashboard</a>
+            <a href="{{ url_for('clinic_logout') }}">Clinic Logout</a>
+            {% elif session.get('user_id') %}
+            <a class="{{ 'active' if request.endpoint == 'emotion' else '' }}" href="{{ url_for('emotion') }}">Emotion</a>
+            <a class="{{ 'active' if request.endpoint == 'chatbot' else '' }}" href="{{ url_for('chatbot') }}">Chat</a>
+            <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a class="{{ 'active' if request.endpoint == 'progress' else '' }}" href="{{ url_for('progress') }}">Progress</a>
+            <a class="{{ 'active' if request.endpoint == 'appointments' else '' }}" href="{{ url_for('appointments') }}">Appointments</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a class="{{ 'active' if request.endpoint == 'login' else '' }}" href="{{ url_for('login') }}">Login</a>
+            <a class="{{ 'active' if request.endpoint == 'signup' else '' }}" href="{{ url_for('signup') }}">Signup</a>
+            <a class="{{ 'active' if request.endpoint == 'clinic_login' else '' }}" href="{{ url_for('clinic_login') }}">Clinic Login</a>
+            <a class="{{ 'active' if request.endpoint == 'super_admin_login' else '' }}" href="{{ url_for('super_admin_login') }}">Super Admin</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="flash-wrap">
+                {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
